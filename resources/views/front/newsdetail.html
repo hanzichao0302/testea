@@ -1,0 +1,153 @@
+<html>
+{literal}
+<style>
+    .main-top {
+        /* height: 500px; */
+        width: 100%;
+    }
+
+    .gallery-isotope {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-flex-wrap: wrap;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+        width: 1000px;
+        margin: 120px auto 44px auto;
+    }
+
+    .content{
+        display: flex;
+        flex-direction: column;
+        width: 1000px;
+        margin: 0 auto;
+        padding-top: 60px;
+    }
+    .content p{
+        margin: 1em 0;
+    }
+    #banner{width:100%;min-width:1000px;position: relative;}
+    #banner .blist{display: inline-block;position: relative;height: 500px;width: 100%;}
+    .blist-title{
+        line-height: 40px;
+        color: rgba(255, 255, 255, 1);
+        font-size: 40px;
+        padding-top: 180px;
+        padding-left: 40px;
+        text-align: center;
+    }
+    .blist-tips{
+        line-height: 28px;
+        color: rgba(255, 255, 255, 1);
+        margin-top: 40px;
+        padding-left: 40px;
+        font-size: 28px;
+        text-align: center;
+    }
+    .blist-one{
+    {/literal}
+    {if !empty($bannerres.banner)}
+    background: url('{$bannerres.banner|escape:'urlpathinfo'}') no-repeat;
+    {/if}
+    {literal}
+    background-size: cover;
+    background-position: center center;
+    width: 100%;
+    height: 100%;
+    }
+    .blist-one-max{
+        width: 1000px;
+        margin: 0 auto;
+        height: 100%;
+    }
+</style>
+{/literal}
+{include file="./head.html"}
+{include file="./float-menu.html"}
+<body>
+    {if !empty($bannerres.banner)}
+    <div id="banner" class="relative">
+        <div class="banner">
+            <ul class="blist">
+                <li class="blist-one">
+                    <div class="blist-one-max">
+                        <div class="blist-title">
+                            {if !empty($bannerres.title)}
+                            {$bannerres.title}
+                            {/if}
+                        </div>
+                        <div class="blist-tips">
+                            {if !empty($bannerres.subtitle)}
+                            {$bannerres.subtitle}
+                            {/if}
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+    {/if}
+    <div class="content">
+    </div>
+    <!--
+    <article class="active_content" style="width: 1000px; box-shadow: 0 2px 10px #ccc;padding: 35px 20px;box-sizing: border-box;margin: 0 auto;margin-bottom: 20px;">
+        <h1 class="newspage_name" style="font-size: 26px;text-align: center;font-weight: normal;color: #333;line-height: 40px;">关于321kf.com已被终止授权的公告</h1>
+        <div class="newspage_date" style="color: #999;text-align: center;margin-top: 10px;">2025-07-10 20:01:34</div>
+        <div class="content" style="width:auto;line-height: 30px;color: #666;border-top: solid 1px #ccc;margin-top: 50px;">
+            {if !empty($newsdetail)}
+                {$newsdetail['content']}
+            {/if}
+        </div>
+    </article>
+    -->
+    <article  class="active_content" style="width: 1000px; box-shadow: 0 2px 10px #ccc;padding: 35px 20px;box-sizing: border-box;margin: 0 auto;margin-bottom: 20px;display: none;">
+        <h1 class="newspage_name" style="font-size: 26px;text-align: center;font-weight: normal;color: #333;line-height: 40px;">{if !empty($newsdetail)} {$newsdetail['title']} {/if}</h1>
+        <div class="newspage_date" style="color: #999;text-align: center;margin-top: 10px;">{if !empty($newsdetail)} {$newsdetail['publish_time']|date_format:"%Y-%m-%d %H:%M:%S"} {/if}</div>
+        <div class="content" style="width:auto;line-height: 30px;color: #666;border-top: solid 1px #ccc;margin-top: 50px;">
+            {if !empty($newsdetail)}
+            {$newsdetail['content']}
+            {/if}
+            <!--
+            <p>&nbsp; &nbsp; &nbsp; &nbsp;深圳旭玩科技有限公司（以下简称“深圳旭玩”）作为《传奇》原始著作权人亚拓士在中国大陆地区的PC端游戏著作权的维权权利人，肩负着维护《传奇》市场秩序、引领行业可持续发展的重要使命。</p>
+            <p>&nbsp; &nbsp; &nbsp; &nbsp;深圳旭玩近期接授权GM和玩家反馈，有玩家在使用游戏登录器后遭遇劫持并跳转到其他网站的情况。经技术核查，该类网络劫持行为系劫持者利用代理配置机制自动化漏洞实施（简称“PAC劫持”），与目前传奇游戏的“鸿图登陆器”本身无关。我司已将有关劫持的犯罪线索报告给公安网警。</p>
+            <p>&nbsp; &nbsp; &nbsp; &nbsp;深圳旭玩提醒广大GM及玩家，当前市场中，PAC劫持现象频发——劫持者通过篡改登陆器、插件、防护盾等工具的代理配置机制漏洞，嵌入恶意程序，严重破坏游戏生态。特此提醒广大GM，在配置游戏过程中需严格选择<strong>已获授权的软件程序</strong>，并通过<strong>官方指定渠道下载</strong>，避免使用第三方非可信资源。</p>
+            <p>&nbsp; &nbsp; &nbsp; &nbsp;若GM或玩家在游玩《传奇》非官方版本时遭遇网络劫持，可按以下步骤处理：</p>
+            <p>&nbsp; &nbsp; &nbsp; &nbsp;1.<strong>基础查杀</strong>：使用“360系统急救箱”进行全电脑扫描（建议执行 2 次），或通过“火绒安全专杀工具”清除恶意程序；</p>
+            <p>&nbsp; &nbsp; &nbsp; &nbsp;2.<strong>顽固劫持处理</strong>：若查杀后问题仍存在，需重装操作系统彻底清除隐患；</p>
+            <p>&nbsp; &nbsp; &nbsp; &nbsp;3.<strong>举报渠道</strong>：请及时向深圳旭玩提交举报，我司将对违规行为严肃追责。</p>
+            <p>&nbsp; &nbsp; &nbsp; &nbsp;<strong>为从源头阻断劫持传播，深圳旭玩为防范劫持传播操作规范指引，GM 需严格执行以下操作标准</strong>：</p>
+            <p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; （一）<strong>版本与文件安全管理</strong></p>
+            <p>&nbsp; &nbsp; &nbsp; &nbsp;1、引擎替换：从版本库或论坛获取游戏版本后，删除版本包内所有 EXE、DLL 文件，并至各引擎官方网站下载正版引擎包完成替换</p>
+            <p>&nbsp; &nbsp; &nbsp; &nbsp;2、代码安全检查：剔除版本配套网站代码中可疑的JS脚本，避免恶意代码注入；</p>
+            <p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; （二）<strong>服务器与系统防护</strong></p>
+            <p>&nbsp; &nbsp; &nbsp; &nbsp;1、系统升级：为服务器打全系统补丁，优先选用高版本Windows Server系统（如2019/2022 版）提升安全性；</p>
+            <p>&nbsp; &nbsp; &nbsp; &nbsp;2、文件白名单管理：禁止在服务器及个人电脑运行来历不明的EXE文件，拒绝执行同行业人员通过 QQ、微信等渠道发送的可执行程序；</p>
+            <p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; （三）<strong>工具下载规范</strong></p>
+            <p>&nbsp; &nbsp; &nbsp; &nbsp;官方渠道优先：登录器、插件、防火墙等工具必须通过产品官方网站下载，杜绝使用第三方平台或非授权渠道资源。</p>
+            <p>&nbsp; &nbsp; &nbsp; &nbsp;<strong>深圳旭玩再次强调：为谋私利实施网络劫持的构成“破坏计算机信息系统罪”，一经定罪最高可判处有期徒刑15年</strong>。我司将对任何利用技术漏洞破坏游戏环境的行为采取零容忍态度，经查实确认为网络劫持的，劫持线索将移交公安网警立案侦查。欢迎广大GM与玩家通过官方邮箱举报违规行为。</p>
+            <p>&nbsp; &nbsp; &nbsp; &nbsp;维护游戏生态需要各方共同努力，感谢您对《传奇》的支持与配合！</p>
+            <p>&nbsp;</p>
+            <p>旭玩官网：www.szxuw.com</p>
+            <p>侵权举报邮箱：info1@szxuw.com</p>
+            <p style="text-align: right;">深圳旭玩科技有限公司</p>
+            <p style="text-align: right;">2025年06月25日</p>
+            <p style="text-align: center;display: flex;justify-content: center;"><img src="https://www.szxuw.com/uploads/admin/202506/关于提醒传奇玩家防范 PAC 劫持的公告(1)_00.png" alt="" width="740" height="2092"></p>
+            -->
+        </div>
+    </article>
+    <div class="gallery-isotope"></div>
+    {include file="./foot.html"}
+</body>
+
+</html>
+{literal}
+<script>
+    $(function () {
+        const id = new URLSearchParams(location.search).get('id');
+        $('.active_content').hide();
+        $('.active_content').eq(id-1).show()
+    });
+</script>
+{/literal}

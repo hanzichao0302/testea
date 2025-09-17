@@ -1,0 +1,572 @@
+<html>
+{literal}
+<style>
+    .main-top {
+        /* height: 500px; */
+        width: 100%;
+    }
+
+    .gallery-isotope {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-flex-wrap: wrap;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+        width: 1000px;
+        margin: 120px auto 44px auto;
+    }
+
+    .gallery-item {
+        width: 25%;
+        margin-bottom: 55px;
+        text-align: center;
+    }
+
+    .gallery-item .product-details {
+        padding-top: 16px;
+    }
+
+    .gallery-item p a {
+        font-size: 18px;
+        font-weight: 500;
+        color: #19244F;
+    }
+
+    .gallery-item img {
+        width: 60%;
+        margin: 0 auto;
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 100px;
+    }
+
+    .page-item {
+        cursor: pointer;
+        padding: 0 13px;
+        background-color: #016BFD;
+        color: #FFFFFF;
+        height: 30px;
+        border-radius: 6px;
+        line-height: 30px;
+        margin-right: 10px;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .page-item:hover {
+        background-color: #1172fb;
+        transform: scale(1.1);
+    }
+
+    /* .details-box {} */
+
+    .details {
+        width: 1000px;
+        margin: 100px auto 50px auto;
+        display: flex;
+        justify-content: center;
+    }
+
+    .details-left {
+        width: 380px;
+        height: 380px;
+        background-color: #F6F7F9;
+        padding: 19px;
+        border-radius: 20px;
+        margin-right: 110px;
+    }
+
+    .details-left img {
+        width: 80%;
+        margin: 0 auto;
+    }
+
+    .foot-nav {
+        width: 1000px;
+        height: 73px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 auto;
+    }
+    .foot-nav div{
+        color: #19244F;
+        cursor: pointer;
+    }
+    .foot-nav div:hover{
+        color: #2A81E4;
+    }
+
+    /*轮播banner*/
+    #banner{width:100%;min-width:1000px;position: relative;}
+    #banner .blist{display: inline-block;position: relative;height: 500px;width: 100%;}
+    .relative{
+        position: relative;
+    }
+    .blist-title{
+        line-height: 40px;
+        color: rgba(255, 255, 255, 1);
+        font-size: 40px;
+        padding-top: 180px;
+        padding-left: 40px;
+        text-align: center;
+    }
+    .blist-tips{
+        line-height: 28px;
+        color: rgba(255, 255, 255, 1);
+        margin-top: 40px;
+        padding-left: 40px;
+        font-size: 28px;
+        text-align: center;
+    }
+    .blist-one{
+        background: url("{/literal}{$bannerres['banner']}{literal}") no-repeat ;
+        background-size: cover;
+        background-position: center center;
+        width: 100%;
+        height: 100%;
+    }
+    .blist-one-max{
+        width: 1000px;
+        margin: 0 auto;
+        height: 100%;
+    }
+</style>
+{/literal}
+
+<body>
+    {include file="./head.html"}
+    <!--
+    <div class="main-top">
+        <img src="{$bannerres['banner']}" style="width: 100%;">
+    </div>
+    -->
+    {include file="./float-menu.html"}
+    <div id="banner" class="relative">
+        <div class="banner">
+            <ul class="blist">
+                <li class="blist-one">
+                    <div class="blist-one-max">
+                        <div class="blist-title">{$bannerres.title}</div>
+                        <div class="blist-tips">{$bannerres.subtitle}</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="gallery-isotope"></div>
+    <div class="post-navigation">
+        <ul class="pagination">
+            <li class="page-item start" onclick="prev()">首页</li>
+            <li class="page-item start" onclick="prev()">上一页</li>
+            <li class="page-item" onclick="prev()">1</li>
+            <li class="page-item" onclick="next()">2</li>
+            <li class="page-item end" onclick="next()">下一页</li>
+            <li class="page-item end" onclick="next()">尾页</li>
+        </ul>
+    </div>
+    <div class="details-box">
+        <!-- <div class="details">
+            <div class="details-left">
+                <div style="width:100%;height: 100%;background-color: #fff;overflow: hidden;">
+                    <img src="http://106.14.105.111/wp-content/themes/Hsprothemes/timthumb.php?src=http://106.14.105.111/wp-content/uploads/2021/07/kaizhongyy.top_2021-07-04_01-27-48.jpg&amp;w=270&amp;h=295" alt="">
+                </div>
+            </div>
+
+            <div class="details-right">
+                <h2 style="margin-bottom: 12px;">维乐多五维赖氨酸颗粒</h2>
+                品牌名称：维乐多<br>
+                产品参数：<br>
+                产品名称：维乐多 五维赖氨酸颗粒<br>
+                批准文号: 国药准字H20055434<br>
+                生产企业: 南京厚生药业有限公司<br>
+                规格: 5g*12袋/盒<br>
+                类别: 复方制剂<br>
+                产品剂型: 颗粒<br>
+                用法: 口服<br>
+                使用剂量: 1岁以下：1次1包，1日1次；1岁以上：1次1包，1日2次，温水冲服<br>
+                药品通用名: 五维赖氨酸颗粒<br>
+                药品名称: 五维赖氨酸颗粒<br>
+                有效期: 24个月<br>
+                药品分类: 非处方药
+            </div>
+        </div>
+        <div style="background-color: #F5F6FA;">
+            <div class="foot-nav">
+                <div>上一个产品: </div>
+                <div>下一个产品: </div>
+            </div>
+        </div> -->
+    </div>
+    {include file="./foot.html"}
+</body>
+
+</html>
+{literal}
+<script>
+    let dataList = [
+        {
+            type: 1,
+            imgurl: '/storage/20250907/obI1757246089OHllMhmRGGla35yf1.png',
+            href: '',
+            name: '传奇打金版-绝世荣耀',
+            details: `品牌名称：维乐多<br>
+            产品参数：<br>
+            产品名称：维乐多 五维赖氨酸颗粒<br>
+            批准文号: 国药准字H20055434<br>
+            生产企业: 南京厚生药业有限公司<br>
+            规格: 5g*12袋/盒<br>
+            类别: 复方制剂<br>
+            产品剂型: 颗粒<br>
+            用法: 口服<br>
+            使用剂量: 1岁以下：1次1包，1日1次；1岁以上：1次1包，1日2次，温水冲服<br>
+            药品通用名: 五维赖氨酸颗粒<br>
+            药品名称: 五维赖氨酸颗粒<br>
+            有效期: 24个月<br>
+            药品分类: 非处方药`
+        },
+        {
+            type: 1,
+            imgurl: '/storage/20250907/obI1757246089OHllMhmRGGla35yf1.png',
+            href: '',
+            name: '传奇打金版-绝世荣耀',
+            details: `<p>种类: 一次性口罩</p>
+            <p>型号: 成人KN95防护口罩</p>
+            <p>功能: 防尘 防二手烟 防汽车尾气 防异味</p>
+            <p>材质: 熔喷布+无纺布</p>
+            <p>产地: 中国大陆</p>
+            <p>口罩滤料: 三层无纺布</p>
+            <p>是否进口: 否</p>
+            <p>生产企业: 张家港利康防护用品有限公司上市年份季节: 2020年</p>
+            <p>冬季适用对象: 成人</p>
+            <p>包装体积: 10只每盒</p>
+            <p>注册证号：鄂械注准20232144610</p>
+            <p>防护等级: KN95</p>`
+        },
+        {
+            type: 1,
+            imgurl: '/storage/20250907/obI1757246089OHllMhmRGGla35yf1.png',
+            href: '',
+            name: '传奇打金版-绝世荣耀',
+            details: `品牌名称：同仁堂<br>
+            产品参数：<br>
+            产品名称：同仁堂 秋梨润肺膏<br>
+            产品剂型: 口服液<br>
+            使用剂量: 一次10-20克，一日2次<br>
+            品牌: 同仁堂<br>
+            有效期: 36个月<br>
+            用法: 口服<br>
+            疾病: 生津利咽 上呼吸道感染 咽喉炎 扁桃腺炎 支气管炎 流行性感冒 润肺止咳<br>
+            症状: 口燥咽干 久咳 刺激性咳嗽 口干咽燥 咳嗽 咳痰 咽痛 干咳 流涕 痰多 痰少 痰少质粘<br>
+            药品分类: 非处方药<br>
+            药品名称: 秋梨润肺膏<br>
+            药品通用名: 秋梨润肺膏<br>
+            适用人群: 不限<br>
+            批准文号: 国药准字Z11020370<br>
+            生产企业: 北京同仁堂科技发展股份有限公司制药厂<br>
+            规格: 50g*1瓶/盒<br>
+            类别: 中药</p>`
+        },
+        {
+            type: 1,
+            imgurl: '/storage/20250907/obI1757246089OHllMhmRGGla35yf1.png',
+            href: '',
+            name: '传奇打金版-绝世荣耀',
+            details: `产品参数：<br>
+            产品名称：同仁堂 牛黄上清丸<br>
+            产品剂型: 丸剂<br>
+            使用剂量: 口服，一次1丸，一日2次<br>
+            品牌: 同仁堂<br>
+            有效期: 60个月<br>
+            用法: 口服<br>
+            药品分类: 非处方药<br>
+            药品名称: 牛黄上清丸<br>
+            药品通用名: 牛黄上清丸<br>
+            批准文号: 国药准字Z11020213<br>
+            生产企业: 北京同仁堂股份有限公司同仁堂制药厂<br>
+            规格: 6g*10丸/盒<br>
+            类别: 中药`
+        },
+        {
+            type: 1,
+            imgurl: '/storage/20250907/obI1757246089OHllMhmRGGla35yf1.png',
+            href: '',
+            name: '传奇打金版-绝世荣耀',
+            details: `品牌名称：同仁堂<br>
+            产品参数：<br>
+            产品名称：同仁堂 感冒清热颗粒<br>
+            批准文号: 国药准字Z11020361<br>
+            生产企业: 北京同仁堂科技发展股份有限公司制药厂<br>
+            规格: 6g*10袋/盒<br>
+            类别: 中药<br>
+            产品剂型: 颗粒<br>
+            用法: 口服<br>
+            使用剂量: 一次1袋，一日2次<br>
+            药品通用名: 感冒清热颗粒<br>
+            药品名称: 感冒清热颗粒<br>
+            有效期: 36个月<br>
+            药品分类: 非处方药`
+        },
+        {
+            type: 1,
+            imgurl: '/storage/20250907/obI1757246089OHllMhmRGGla35yf1.png',
+            href: '',
+            name: '传奇打金版-绝世荣耀',
+            details: `品牌名称：慢严舒柠<br>
+            产品参数：<br>
+            产品名称：慢严舒柠 咽炎片<br>
+            使用剂量: 一次5片，一日3次。<br>
+            品牌: 慢严舒柠<br>
+            有效期: 24个月<br>
+            用法: 口服<br>
+            药品分类: 非处方药<br>
+            药品名称: 咽炎片<br>
+            药品通用名: 咽炎片<br>
+            批准文号: 国药准字Z51022515<br>
+            生产企业: 四川迪康科技药业有限公司成都迪康制药公司<br>
+            规格: 0.25G*30片/盒<br>
+            类别: 中药`
+        },
+        {
+            type: 1,
+            imgurl: '/storage/20250907/obI1757246089OHllMhmRGGla35yf1.png',
+            href: '',
+            name: '传奇打金版-绝世荣耀',
+            details:
+                `品牌名称: Mentholatum/曼秀雷敦<br>产品参数：<br>
+            药品名称: 曼秀雷敦复方薄荷脑软膏<br>
+            规格: 85g*1瓶/盒<br>
+            产品剂型: 软膏剂<br>
+            用法: 皮肤外用<br>
+            药品分类: 非处方药<br>
+            药品类别: 化学药<br>
+            使用剂量: 涂于患处，一日3-4次<br>
+            批准文号: 国药准字H20013294<br>
+            药品通用名: 复方薄荷脑软膏<br>
+            生产企业: 曼秀雷敦(中国)药业有限公司<br>
+            有效期: 60个月`
+        },
+        {
+            type: 1,
+            imgurl: '/storage/20250907/obI1757246089OHllMhmRGGla35yf1.png',
+            href: '',
+            name: '传奇打金版-绝世荣耀',
+            details: `<p>品牌名称：葵花<br>
+            产品参数：</p><p>产品名称：葵花 小儿肺热咳喘口服液<br>
+            药品名称: 小儿肺热咳喘口服液<br>
+            品牌: 葵花<br>
+            规格: 10ml*6支/盒<br>
+            产品剂型: 口服液<br>
+            用法: 口服<br>
+            类别: 中药<br>
+            药品分类: 非处方药<br>
+            使用剂量: 1~3岁1支，一日3次，4~7岁1支，一日4次，8~12岁一次2支，一日3次<br>
+            批准文号: 国药准字Z10950080<br>
+            药品通用名: 小儿肺热咳喘口服液<br>
+            生产企业: 黑龙江葵花药业股份有限公司</p>`
+        },
+        {
+            type: 2,
+            imgurl: 'https://i1.douguo.com//upload/banner/1725529849.png',
+            href: '',
+            name: '快克 复方氨酚烷胺胶囊',
+            details: `品牌名称：快克<br>
+            产品参数：<br>
+            产品名称：快克 复方氨酚烷胺胶囊<br>
+            批准文号: 国药准字H46020636<br>
+            生产企业: 海南省亚州制药有限公司<br>
+            规格: 10粒/盒<br>
+            类别: 复方制剂<br>
+            产品剂型: 胶囊<br>
+            用法: 口服<br>
+            使用剂量: 一次1粒，一日2次(早晚各1次)。本品最大剂量一日不宜超过2粒<br>
+            药品通用名: 复方氨酚烷胺胶囊<br>
+            药品名称: 复方氨酚烷胺胶囊<br>
+            有效期: 36个月<br>
+            药品分类: 非处方药`
+        },
+        {
+            type: 2,
+            imgurl: 'https://i1.douguo.com//upload/banner/1725529893.jpg',
+            href: '',
+            name: '京都念慈菴蜜炼川贝枇杷膏',
+            details: `品牌名称：京都念慈菴<br>
+            产品参数：<br>
+            药品名称: 京都念慈菴蜜炼川贝枇杷膏<br>
+            规格: 150ml*1瓶/盒<br>
+            产品剂型: 口服液<br>
+            用法: 口服<br>
+            药品分类: 非处方药<br>
+            类别: 中药<br>
+            使用剂量: 成人每日三次，一次15ml<br>
+            批准文号: 医药产品注册证号ZC20160005<br>
+            药品通用名: 京都念慈菴蜜炼川贝枇杷膏<br>
+            生产企业: 京都念慈菴总厂有限公司<br>
+            有效期: 36个月`
+        },
+        {
+            type: 2,
+            imgurl: 'https://i1.douguo.com//upload/banner/1725529935.png',
+            href: '',
+            name: '国药 健儿清解液',
+            details: `品牌名称：国药<br>
+            产品参数：<br>
+            产品名称：国药 健儿清解液<br>
+            药品名称: 健儿清解液<br>
+            规格: 10ml*10支/盒<br>
+            产品剂型: 口服液<br>
+            用法: 口服<br>
+            类别: 中药<br>
+            药品分类: 非处方药<br>
+            使用剂量: 一次10~15毫升，婴儿一次4毫升，五岁以内8毫升，一日3次<br>
+            批准文号: 国药准字Z44023404<br>
+            药品通用名: 健儿清解液<br>
+            生产企业: 国药控股深圳中药有限公司<br>
+            有效期: 24个月`
+        },
+        {
+            type: 2,
+            imgurl: 'https://i1.douguo.com//upload/banner/1725529981.jpg',
+            href: '',
+            name: '贵州百灵 维C银翘片',
+            details: `品牌名称：贵州百灵<br>
+            产品参数：<br>
+            产品名称：贵州百灵 维C银翘片<br>
+            产品剂型: 片剂<br>
+            使用剂量: 一次2片，一日3次<br>
+            品牌: 贵州百灵<br>
+            有效期: 24个月<br>
+            用法: 口服<br>
+            药品分类: 非处方药<br>
+            药品名称: 维C银翘片<br>
+            药品通用名: 维C银翘片<br>
+            批准文号: 国药准字Z52020455<br>
+            生产企业: 贵州百灵企业集团制药股份有限公司<br>
+            规格: 0.5g*18片/盒<br>
+            类别: 中药`
+        },
+        {
+            type: 2,
+            imgurl: 'https://i1.douguo.com//upload/banner/1725530164.png',
+            href: '',
+            name: '感康 复方氨酚烷胺片',
+            details: `品牌名称：感康<br>
+            产品参数：<br>
+            产品名称：感康 复方氨酚烷胺片<br>
+            批准文号: 国药准字H22026193<br>
+            生产企业: 吉林省吴太感康药业有限公司<br>
+            规格: 12片/盒<br>
+            类别: 复方制剂<br>
+            产品剂型: 片剂<br>
+            用法: 口服<br>
+            使用剂量: 成人一次1片，一日2次<br>
+            药品通用名: 复方氨酚烷胺片<br>
+            药品名称: 复方氨酚烷胺片<br>
+            有效期: 36个月<br>
+            药品分类: 非处方药`
+        },
+        {
+            type: 2,
+            imgurl: 'https://i1.douguo.com//upload/banner/1725530286.jpg',
+            href: '',
+            name: '法斯通 酮洛芬凝胶',
+            details: `品牌名称：法斯通<br>
+            产品参数：<br>
+            药品名称: 法斯通 酮洛芬凝胶<br>
+            规格: 50g*1支/盒<br>
+            产品剂型: 凝胶剂<br>
+            用法: 皮肤外用<br>
+            类别: 化学药<br>
+            药品分类: 非处方药<br>
+            使用剂量: 外用，一日1~2次或更多。<br>
+            批准文号: 进口药品注册证号H20140959<br>
+            药品通用名: 酮洛芬凝胶<br>
+            生产企业: 意大利美纳里尼制药工业联合股份有限公司<br>
+            有效期: 60个月<br>
+            药品商品名: 法斯通`
+        },
+    ]
+    prev();
+    function next() {
+        $('.start').show();
+        $('.end').hide();
+        $('.gallery-isotope').empty();
+        getlist(2);
+    }
+    function prev() {
+        $('.start').hide();
+        $('.end').show();
+        $('.gallery-isotope').empty();
+        getlist(1);
+    }
+    function getlist(val) {
+        dataList.forEach((item, index) => {
+            if (item.type == val) {
+                $('.gallery-isotope').append(`
+                    <div class="gallery-item" index="${index}">
+                        <div class="thumb">
+                            <a href="javascript:void(0)">
+                                <img src="${item.imgurl}" alt="">
+                        </a>
+                        </div>
+                        <div class="product-details">
+                            <p><a href="javascript:void(0)">${item.name}</a></p>
+                        </div>
+                    </div>
+                `)
+            }
+        });
+        $('.gallery-item').mouseenter(function () {
+            $(this).find('a').css('color', '#016BFD');
+        });
+        $('.gallery-item').mouseleave(function () {
+            $(this).find('a').css('color', '#19244F');
+        });
+
+        $('.gallery-item').click(function () {
+            $(".gallery-isotope").hide();
+            $(".post-navigation").hide();
+            $(this).attr('index');
+            console.log("下标", $(this).attr('index'))
+            getdetails($(this).attr('index'));
+        })
+    }
+    function getdetails(i){
+        if(i<0||i>dataList.length-1) return;
+        $(".details-box").empty();
+        dataList.forEach((item, index) => {
+            if (i == index) {
+                $(".details-box").append(`<div class="details">
+                    <div class="details-left">
+                        <div style="width:100%;height: 100%;background-color: #fff;overflow: hidden;">
+                            <img src="${item.imgurl}" alt="">
+                        </div>
+                    </div>
+
+                    <div class="details-right">
+                        <h2 style="margin-bottom: 12px;">${item.name}</h2>
+                        ${item.details}
+                    </div>
+                </div>
+                <div style="background-color: #F5F6FA;">
+                    <div class="foot-nav">
+                        <div onclick="prenproduct(${index-1})">上一个产品: ${index-1<0? '已经是最后一个': dataList[index-1].name}</div>
+                        <div onclick="nextproduct(${index+1})">下一个产品: ${index+1>dataList.length-1? '已经是最后一个': dataList[index+1].name}</div>
+                    </div>
+                </div>`)
+            }
+        });
+    }
+    function prenproduct(i){
+        getdetails(i);
+    }
+    function nextproduct(i){
+        getdetails(i);
+    }
+</script>
+{/literal}

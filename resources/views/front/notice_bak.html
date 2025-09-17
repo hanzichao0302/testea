@@ -1,0 +1,263 @@
+<html>
+{literal}
+<style>
+    .main-top {
+        /* height: 500px; */
+        width: 100%;
+    }
+
+    .gallery-isotope {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-flex-wrap: wrap;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+        width: 1000px;
+        margin: 120px auto 44px auto;
+    }
+
+    .gallery-item {
+        width: 25%;
+        margin-bottom: 55px;
+        text-align: center;
+    }
+
+    .gallery-item .product-details {
+        padding-top: 16px;
+    }
+
+    .gallery-item p a {
+        font-size: 18px;
+        font-weight: 500;
+        color: #19244F;
+    }
+
+    .gallery-item img {
+        width: 60%;
+        margin: 0 auto;
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 100px;
+    }
+
+    .page-item {
+        cursor: pointer;
+        padding: 0 13px;
+        background-color: #016BFD;
+        color: #FFFFFF;
+        height: 30px;
+        border-radius: 6px;
+        line-height: 30px;
+        margin-right: 10px;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .page-item:hover {
+        background-color: #1172fb;
+        transform: scale(1.1);
+    }
+
+    /* .details-box {} */
+
+    .details {
+        width: 1000px;
+        margin: 100px auto 50px auto;
+        display: flex;
+        justify-content: center;
+    }
+
+    .details-left {
+        width: 380px;
+        height: 380px;
+        background-color: #F6F7F9;
+        padding: 19px;
+        border-radius: 20px;
+        margin-right: 110px;
+    }
+
+    .details-left img {
+        width: 80%;
+        margin: 0 auto;
+    }
+
+    .foot-nav {
+        width: 1000px;
+        height: 73px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 auto;
+    }
+    .foot-nav div{
+        color: #19244F;
+        cursor: pointer;
+    }
+    .foot-nav div:hover{
+        color: #2A81E4;
+    }
+    .content{
+        display: flex;
+        flex-direction: column;
+        width: 1000px;
+        margin: 0 auto;
+        padding-top: 60px;
+    }
+    .line{
+        display: flex;
+        flex-direction: row;
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+    .line-img{
+        width: 192px;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .line-text{
+        margin-left: 30px;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        width: 70%;
+    }
+    .line:hover {
+        box-shadow: 5px 5px 15px  rgba(69, 115, 244, 0.15);
+        background: #fff;
+    }
+    .content p{
+        margin: 1em 0;
+    }
+    /*轮播banner*/
+    #banner{width:100%;min-width:1000px;position: relative;}
+    #banner .blist{display: inline-block;position: relative;height: 500px;width: 100%;}
+    .relative{
+        position: relative;
+    }
+    .blist-title{
+        line-height: 40px;
+        color: rgba(255, 255, 255, 1);
+        font-size: 40px;
+        padding-top: 180px;
+        padding-left: 40px;
+        text-align: center;
+    }
+    .blist-tips{
+        line-height: 28px;
+        color: rgba(255, 255, 255, 1);
+        margin-top: 40px;
+        padding-left: 40px;
+        font-size: 28px;
+        text-align: center;
+    }
+    .blist-one{
+        background: url("{/literal}{$bannerres['banner']}{literal}") no-repeat ;
+        background-size: cover;
+        background-position: center center;
+        width: 100%;
+        height: 100%;
+    }
+    .blist-one-max{
+        width: 1000px;
+        margin: 0 auto;
+        height: 100%;
+    }
+    .newslist-title{
+        font-size: 26px;
+        line-height: 30px;
+        font-weight: bold;
+        color: #3a3a3a;
+    }
+    .newslist-subtitle{
+        color: rgba(75, 85, 99,1);
+        font-size: 16px;
+        line-height: 16px;
+        margin-top: 15px;
+        overflow: hidden;
+        text-overflow: ellipsis;white-space: nowrap;
+    }
+</style>
+{/literal}
+{include file="./head.html"}
+{include file="./float-menu.html"}
+<body>
+    <div id="banner" class="relative">
+        <div class="banner">
+            <ul class="blist">
+                <li class="blist-one">
+                    <div class="blist-one-max">
+                        <div class="blist-title">{$bannerres.title}</div>
+                        <div class="blist-tips">{$bannerres.subtitle}</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="content">
+        <div class="line" onclick="change(1)">
+            <div class="line-img"><img src="https://i1.douguo.com//upload/banner/1757145289.png" style="width: 100%"></div>
+            <div class="line-text">
+                <div class="newslist-title">关于321kf.com已被终止授权的公告</div>
+                <div class="newslist-subtitle">深圳旭玩科技有限公司（以下简称 “深圳旭玩”）自2023年4月28日起，依据相关转授权文件获得了原始著作权人韩国亚拓士软件</div>
+            </div>
+            <div style="font-size: 16px;line-height: 16px;color: #666;display: flex;justify-content: center;flex-direction: column;width: 15%;text-align: right;">2025/07/10</div>
+        </div>
+        <div class="line" onclick="change(2)">
+            <div class="line-img"><img src="https://i1.douguo.com//upload/banner/1757145289.png" style="width: 100%"></div>
+            <div class="line-text">
+                <div class="newslist-title">关于321kf.com已被终止授权的公告</div>
+                <div class="newslist-subtitle">深圳旭玩科技有限公司（以下简称 “深圳旭玩”）自2023年4月28日起，依据相关转授权文件获得了原始著作权人韩国亚拓士软件</div>
+            </div>
+            <div style="font-size: 16px;line-height: 16px;color: #666;display: flex;justify-content: center;flex-direction: column;width: 15%;text-align: right;">2025/07/10</div>
+        </div>
+
+
+    </div>
+    <div class="gallery-isotope"></div>
+<!--    <div class="post-navigation">-->
+<!--        <ul class="pagination">-->
+<!--            <li class="page-item start" onclick="prev()">首页</li>-->
+<!--            <li class="page-item start" onclick="prev()">上一页</li>-->
+<!--            <li class="page-item" onclick="prev()">1</li>-->
+<!--            <li class="page-item" onclick="next()">2</li>-->
+<!--            <li class="page-item end" onclick="next()">下一页</li>-->
+<!--            <li class="page-item end" onclick="next()">尾页</li>-->
+<!--        </ul>-->
+<!--    </div>-->
+    {include file="./foot.html"}
+</body>
+
+</html>
+{literal}
+<script>
+    function change(type){
+        window.open('/website/newsdetail?id='+type, '_blank');
+
+    }
+    prev();
+    function next() {
+        $('.start').show();
+        $('.end').hide();
+        $('.gallery-isotope').empty();
+        getlist(2);
+    }
+    function prev() {
+        $('.start').hide();
+        $('.end').show();
+        $('.gallery-isotope').empty();
+        getlist(1);
+    }
+    function prenproduct(i){
+        getdetails(i);
+    }
+    function nextproduct(i){
+        getdetails(i);
+    }
+</script>
+{/literal}

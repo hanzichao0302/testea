@@ -1,0 +1,244 @@
+<html>
+{literal}
+<style>
+    /*轮播banner*/
+    #banner{width:100%;min-width:1000px;position: relative;}
+    #banner .blist{display: inline-block;position: relative;height: 500px;width: 100%;}
+    .relative{
+        position: relative;
+    }
+    .blist-title{
+        line-height: 40px;
+        color: rgba(255, 255, 255, 1);
+        font-size: 40px;
+        padding-top: 180px;
+        padding-left: 40px;
+        text-align: center;
+    }
+    .blist-tips{
+        line-height: 28px;
+        color: rgba(255, 255, 255, 1);
+        margin-top: 40px;
+        padding-left: 40px;
+        font-size: 28px;
+        text-align: center;
+    }
+    .content{
+        margin-top: 80px;
+    }
+    .analysis{
+        background: rgba(247, 252, 254, 1);padding-top: 99px;margin-top: 100px;
+    }
+    .content-title{
+        font-size: 30px;
+        line-height: 30px;
+        color: rgba(0, 0, 0, 1);
+        text-align: center;
+    }
+    .content-text{
+        font-size: 16px;
+        line-height: 24px;
+        color: rgba(104, 110, 122, 1);
+        text-align: center;
+        margin-top: 30px;
+    }
+    .content-img{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        width: 1000px;
+        margin: 48px auto 0px;
+    }
+    .zhuli{
+        width: 100%;
+        background: url('{/literal}{$i1}{literal}/static/static/wap/xtweb1/zhuli.png') no-repeat;
+        height: 900px;
+        background-size: cover;
+    }
+    .zhuli-con{
+        margin: 0 auto;
+        width: 1000px;
+        font-size: 30px;
+
+        line-height: 30px;
+        color: rgba(255, 255, 255, 1);
+    }
+    .zhuli-title{
+        text-align: center;
+        padding-top: 120px;
+    }
+    .zhuli-img{
+        margin-top:105px;
+        display: flex;
+        padding:0px 40px;
+        justify-content: space-between;
+        flex-direction: row;
+    }
+    .zhuli-img img{
+        width: 116px;
+    }
+    .zhuli-line{
+        height: 1px;
+        background: rgba(255, 255, 255, 1);
+        margin-top: 22px;
+        position: relative;
+    }
+    .zhuli-line-act{
+        background: rgba(255, 255, 255, 1);
+        width: 200px;
+        height: 4px;
+        position: absolute;
+        top: -4px;
+        left: 0%;
+    }
+    .zhuti-desc{
+        margin-top: 160px;
+        text-align: left;
+    }
+    .zhuti-tip{
+        width: 607px;
+        font-size: 16px;
+        line-height: 24px;
+        margin-top: 30px;
+    }
+    .content-partner{
+        width: 1000px;
+        margin:54px auto 65px;
+    }
+    .content-partner img{
+        width: 100%;
+        margin-top: 34px;
+    }
+
+    .content-img-choose{
+        width: 126px;
+        margin-top: 26px;
+    }
+    .blist-one{
+        background: url("{/literal}{$bannerres['banner']}{literal}") no-repeat ;
+        background-size: cover;
+        background-position: center center;
+        width: 100%;
+        height: 100%;
+    }
+    .blist-one-max{
+        width: 1000px;
+        margin: 0 auto;
+        height: 100%;
+    }
+    .analysis-img{
+        width: 960px;
+        padding-bottom: 14px;
+    }
+    .leftchoose-tips{
+        font-size: 26px;
+        line-height: 26px;
+        color: rgba(255, 255, 255, 1);
+        position: absolute;
+        left: 30px;
+        bottom: 11%;
+    }
+    html { scroll-behavior: smooth; }
+</style>
+{/literal}
+<body>
+{include file="./head.html"}
+{include file="./float-menu.html"}
+<div id="banner" class="relative">
+    <div class="banner">
+        <ul class="blist">
+            <li class="blist-one">
+                <div class="blist-one-max">
+                    <div class="blist-title">{$bannerres.title}</div>
+                    <div class="blist-tips">{$bannerres.subtitle}</div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+<div class="content">
+    <div class="content-title">游戏+AI</div>
+    <div class="content-text">游戏也成为AI理想的训练场，用于测试强化学习等算法。游戏与AI的结合，正推动双方共同进化。</div>
+    <div class="content-img">
+        <div class="relative leftchoose">
+            <img style="width:634px;" src="https://i1.douguo.com/upload/banner/1718959823.png"/>
+            <div class="leftchoose-tips">智能电视</div>
+        </div>
+        <div  class="relative rightchoose">
+            <img style="width:340px;" src="https://i1.douguo.com//upload/banner/1718959899.png"/>
+            <div class="leftchoose-tips">游戏内容赋能</div>
+        </div>
+    </div>
+</div>
+<div class="content  analysis">
+    <div class="content-title">AI数据平台</div>
+    <div class="content-text">基于人工智能技术的系统，旨在提供个性化的游戏服务。它通过综合考虑用户特征、偏好和游戏需求，生成
+        <br>适合用户的游戏定量的规划方案。系统利用娱乐成分信息处理和科学信息处理，分析游戏中的娱乐性，并生成游戏
+        <br>成分，并根据用户特征提供诊断报告，帮助用户实现健康娱乐目标。</div>
+    <div class="content-img analysis-img">
+        <img class="pic" src="{$i1}/static/static/wap/xtweb1/aidata.png"/>
+    </div>
+</div>
+<div class="zhuli">
+    <div class="zhuli-con">
+        <div class="zhuli-title">助力企业获得成功</div>
+        <div class="zhuli-img">
+            <a href="javascript:void(0)" onmouseover="zhuli(1)"><img src="{$i1}/static/static/wap/xtweb1/zhuli1.png"/></a>
+            <a href="javascript:void(0)" onmouseover="zhuli(2)"><img src="{$i1}/static/static/wap/xtweb1/zhuli2.png"/></a>
+            <a href="javascript:void(0)" onmouseover="zhuli(3)"><img src="{$i1}/static/static/wap/xtweb1/zhuli3.png"/></a>
+        </div>
+        <div class="zhuli-line">
+            <div class="zhuli-line-act"></div>
+        </div>
+        <div class="zhuti-desc">行业大模型平台</div>
+        <div class="zhuti-tip">GamePo 2.0 进一步升级预测下一个X的能力。其核心特点是基于各行各业场景的X模态数据，构建行业基座大模型。</div>
+    </div>
+</div>
+<div  class="content" style="margin-top: 100px;">
+    <div class="content-title">众多企业选择</div>
+    <div class="content-partner">
+        <img src="{$i1}/static/static/wap/xtweb1/partner1.png"/>
+    </div>
+</div>
+{include file="./foot.html"}
+</body>
+</html>
+{literal}
+<script>
+    var i1 = "{/literal}{$i1}{literal}"
+    $('.leftchoose').hover(
+        function(){
+            $(".leftchoose .leftchoose-tips").append('<img src="'+i1+'/static/static/wap/xtweb1/choose.png" class="content-img-choose"/>')
+        },
+        function(){
+            $(".content-img-choose").remove();
+        }
+    )
+    $('.rightchoose').hover(
+        function(){
+            $(".rightchoose .leftchoose-tips").append('<img src="'+i1+'/static/static/wap/xtweb1/choose.png" class="content-img-choose"/>')
+        },
+        function(){
+            $(".content-img-choose").remove();
+        }
+    )
+    function zhuli(type)
+    {
+        if(type==2){
+            $('.zhuli-line-act').css('left', '40%');
+            $('.zhuti-desc').html('智能化解决方案')
+            $('.zhuti-tip').html('基于GamePRO大模型的AI能力及行业经验打造的解决方案。适用于各行各业的数字化、智能化。')
+
+        }else if(type==3){
+            $('.zhuli-line-act').css('left', '80%');
+            $('.zhuti-desc').html('智能化解决方案')
+            $('.zhuti-tip').html('GamePRO AIGS是一个生成式AI软件开发平台，可以通过自动生成代码片段、知识库应用、自动代码审查及部署等功能，减少手动编码时间，提高开发效率。')
+        }else{
+            $('.zhuli-line-act').css('left', '0%');
+            $('.zhuti-desc').html('行业大模型平台')
+            $('.zhuti-tip').html('GamePRO2.0 进一步升级预测下一个X的能力。其核心特点是基于各行各业场景的X模态数据，构建行业基座大模型。')
+        }
+
+    }
+</script>
+{/literal}

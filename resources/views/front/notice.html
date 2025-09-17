@@ -1,0 +1,223 @@
+<html>
+{literal}
+<style>
+    .main-top {
+        /* height: 500px; */
+        width: 100%;
+    }
+
+    .gallery-isotope {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-flex-wrap: wrap;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+        width: 1000px;
+        margin: 10px auto 0px auto;
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 100px;
+    }
+
+    .page-item {
+        cursor: pointer;
+        padding: 0 13px;
+        background-color: #016BFD;
+        color: #FFFFFF;
+        height: 30px;
+        border-radius: 6px;
+        line-height: 30px;
+        margin-right: 10px;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .page-item:hover {
+        background-color: #1172fb;
+        transform: scale(1.1);
+    }
+
+
+    .details-left img {
+        width: 80%;
+        margin: 0 auto;
+    }
+    .content{
+        display: flex;
+        flex-direction: column;
+        width: 1000px;
+        margin: 0 auto;
+        padding-top: 60px;
+    }
+    .line{
+        display: flex;
+        flex-direction: row;
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+    .line-img{
+        width: 192px;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .line-text{
+        margin-left: 30px;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        width: 70%;
+    }
+    .line:hover {
+        box-shadow: 5px 5px 15px  rgba(69, 115, 244, 0.15);
+        background: #fff;
+    }
+    .content p{
+        margin: 1em 0;
+    }
+
+    /*轮播banner*/
+    #banner{width:100%;min-width:1000px;position: relative;}
+    #banner .blist{display: inline-block;position: relative;height: 500px;width: 100%;}
+    .relative{
+        position: relative;
+    }
+    .blist-title{
+        line-height: 40px;
+        color: rgba(255, 255, 255, 1);
+        font-size: 40px;
+        padding-top: 180px;
+        padding-left: 40px;
+        text-align: center;
+    }
+    .blist-tips{
+        line-height: 28px;
+        color: rgba(255, 255, 255, 1);
+        margin-top: 40px;
+        padding-left: 40px;
+        font-size: 28px;
+        text-align: center;
+    }
+    .blist-one{
+        {/literal}
+        {if !empty($bannerres.banner)}
+        background: url('{$bannerres.banner|escape:"url"}') no-repeat;
+        {/if}
+        {literal}
+        background-size: cover;
+        background-position: center center;
+        width: 100%;
+        height: 100%;
+    }
+    .blist-one-max{
+        width: 1000px;
+        margin: 0 auto;
+        height: 100%;
+    }
+    .newslist-title{
+        font-size: 26px;
+        line-height: 30px;
+        font-weight: bold;
+        color: #3a3a3a;
+    }
+    .newslist-subtitle{
+        color: rgba(75, 85, 99,1);
+        font-size: 16px;
+        line-height: 16px;
+        margin-top: 15px;
+        overflow: hidden;
+        text-overflow: ellipsis;white-space: nowrap;
+    }
+    .new-date {
+        font-size: 16px;line-height: 16px;color: #666;display: flex;justify-content: center;flex-direction: column;width: 15%;text-align: right;
+    }
+    .new-cover {
+        width: 150px;height: 100px;
+    }
+</style>
+{/literal}
+{include file="./head.html"}
+{include file="./float-menu.html"}
+<body>
+    <div id="banner" class="relative">
+        <div class="banner">
+            <ul class="blist">
+                <li class="blist-one">
+                    <div class="blist-one-max">
+                        <div class="blist-title">{$bannerres.title}</div>
+                        <div class="blist-tips">{$bannerres.subtitle}</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="content">
+        {if !empty($newsresult)}
+        {foreach $newsresult as $item}
+            <div class="line">
+                <div class="line-img"><a href="/news/detail/{$item['id']}" target="_blank"><img src="{$item['cover_image']}" class="new-cover"></a></div>
+                <div class="line-text">
+                    <a href="/news/detail/{$item['id']}" target="_blank"><div class="newslist-title">{$item['title']}</div></a>
+                    <div class="newslist-subtitle">{$item['subtitle']}</div>
+                </div>
+                <div class="new-date">{$item.create_time|date_format:"%Y-%m-%d"}</div>
+            </div>
+        {/foreach}
+        {/if}
+    </div>
+    <div class="gallery-isotope"></div>
+    <div class="post-navigation">
+        {if $pages > 1}
+        <ul class="pagination">
+            {* 首页 / 上一页 *}
+            <li class="page-item{if !$has_prev} disabled{/if}">
+                <a href="{$page_url}?page=1" style="color:#fff;display:block;">首页</a>
+            </li>
+            <li class="page-item{if !$has_prev} disabled{/if}">
+                <a href="{$page_url}?page={$prev_page}" style="color:#fff;display:block;">上一页</a>
+            </li>
+
+            {* 中间页码 *}
+            {foreach from=$page_list item=p}
+            <li class="page-item{if $p == $page} active{/if}">
+                <a href="{$page_url}?page={$p}" style="color:#fff;display:block;">{$p}</a>
+            </li>
+            {/foreach}
+
+            {* 下一页 / 尾页 *}
+            <li class="page-item{if !$has_next} disabled{/if}">
+                <a href="{$page_url}?page={$next_page}" style="color:#fff;display:block;">下一页</a>
+            </li>
+            <li class="page-item{if $page == $pages} disabled{/if}">
+                <a href="{$page_url}?page={$pages}" style="color:#fff;display:block;">尾页</a>
+            </li>
+        </ul>
+        {/if}
+    </div>
+    <!--
+    <div class="post-navigation">
+        <ul class="pagination">
+            <li class="page-item start">首页</li>
+            <li class="page-item start">上一页</li>
+            <li class="page-item">1</li>
+            <li class="page-item">2</li>
+            <li class="page-item end">下一页</li>
+            <li class="page-item end">尾页</li>
+        </ul>
+    </div>
+    -->
+    {include file="./foot.html"}
+</body>
+
+</html>
+{literal}
+<script>
+
+</script>
+{/literal}
